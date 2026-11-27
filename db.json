@@ -1,0 +1,85 @@
+{
+  "app": "Space War",
+  "format": "space-war/db-json",
+  "version": 1,
+  "createdAt": "2026-11-27T17:59:31.866Z",
+  "updatedAt": "2026-11-27T18:08:58.292Z",
+  "settings": {
+    "name": "ACE",
+    "char": 0,
+    "theme": 0,
+    "diff": 0,
+    "sound": true,
+    "autoFire": true,
+    "shake": true
+  },
+  "scores": [
+    {
+      "date": "2026-11-27T18:08:58.291Z",
+      "name": "ACE",
+      "score": 4464,
+      "level": 2,
+      "kills": 0,
+      "combo": 6,
+      "diff": 0,
+      "duration": 61
+    },
+    {
+      "date": "2026-11-27T18:05:39.753Z",
+      "name": "ACE",
+      "score": 2504,
+      "level": 2,
+      "kills": 0,
+      "combo": 4,
+      "diff": 0,
+      "duration": 53
+    },
+    {
+      "date": "2026-11-27T18:03:01.240Z",
+      "name": "ACE",
+      "score": 2484,
+      "level": 2,
+      "kills": 0,
+      "combo": 4,
+      "diff": 0,
+      "duration": 49
+    },
+    {
+      "date": "2026-11-27T18:01:59.704Z",
+      "name": "ACE",
+      "score": 640,
+      "level": 1,
+      "kills": 0,
+      "combo": 3,
+      "diff": 0,
+      "duration": 47
+    },
+    {
+      "date": "2026-11-27T18:00:55.242Z",
+      "name": "ACE",
+      "score": 440,
+      "level": 1,
+      "kills": 0,
+      "combo": 3,
+      "diff": 0,
+      "duration": 30
+    },
+    {
+      "date": "2026-11-27T18:06:53.481Z",
+      "name": "ACE",
+      "score": 440,
+      "level": 1,
+      "kills": 0,
+      "combo": 3,
+      "diff": 0,
+      "duration": 24
+    }
+  ],
+  "lifetime": {
+    "games": 6,
+    "kills": 0,
+    "best": 4464,
+    "wins": 0,
+    "lastLevel": 2
+  }
+}

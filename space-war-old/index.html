@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+<title>Space War — Emoji Arcade Shooter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>"/>
+<!-- SQLite compiled to WebAssembly (latest stable) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.14.2/sql-wasm.js"></script>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="scanlines"></div>
+<canvas id="game"></canvas>
+
+<!-- ======================= HUD ======================= -->
+<header id="hud" class="hidden">
+  <div class="hud-left">
+    <div class="chip">SCORE <b id="hudScore">0</b></div>
+    <div class="chip">BEST <b id="hudBest">0</b></div>
+    <div class="chip">WAVE <b id="hudWave">0</b></div>
+  </div>
+  <div class="hud-mid">
+    <div id="bossWrap" class="hidden">
+      <span id="bossName">BOSS</span>
+      <div id="bossBar"><div id="bossFill"></div></div>
+    </div>
+  </div>
+  <div class="hud-right">
+    <div class="chip" id="hudCombo" title="Combo">×<b id="comboN">1</b></div>
+    <div class="chip lives" id="hudLives">❤️❤️❤️</div>
+    <button class="icon-btn" id="btnSound" title="Sound">🔊</button>
+    <button class="icon-btn" id="btnPause" title="Pause">⏸</button>
+  </div>
+</header>
+<div id="hudPowers"></div>
+<div id="banner" class=""><b></b><span></span></div>
+
+<!-- ======================= MAIN MENU ======================= -->
+<section id="menu" class="overlay">
+  <h1 class="title"><span>S</span><span>P</span><span>A</span><span>C</span><span>E</span>
+      <span>W</span><span>A</span><span>R</span></h1>
+  <p class="subtitle">✦ AN EMOJI INTERSTELLAR ARCADE ✦</p>
+
+  <div class="panel">
+    <label class="lbl">PILOT CALLSIGN</label>
+    <input id="pilotName" maxlength="12" placeholder="ACE" autocomplete="off"/>
+
+    <label class="lbl">CHOOSE YOUR CHARACTER</label>
+    <div id="charGrid" class="grid"></div>
+
+    <label class="lbl">COLOR THEME</label>
+    <div id="themeRow" class="row"></div>
+
+    <label class="lbl">DIFFICULTY</label>
+    <div id="diffRow" class="row"></div>
+
+    <div class="row toggles">
+      <button class="chip-toggle" id="optSound">🔊 SOUND</button>
+      <button class="chip-toggle" id="optAuto">🔥 AUTO-FIRE</button>
+      <button class="chip-toggle" id="optShake">📳 SHAKE</button>
+    </div>
+
+    <div class="menu-stats">
+      <span>🎮 <b id="mStatGames">0</b> missions</span>
+      <span>💥 <b id="mStatKills">0</b> kills</span>
+      <span>🏆 <b id="mStatBest">0</b> best</span>
+    </div>
+
+    <div class="btn-row">
+      <button id="btnStart" class="btn primary">▶ START MISSION</button>
+      <button id="btnScores" class="btn ghost">🏆 HIGH SCORES</button>
+      <button id="btnHow" class="btn ghost">❔ HOW TO PLAY</button>
+    </div>
+    <div class="footer-line">
+      <span id="backendBadge">STORAGE: BOOTING…</span>
+      <button id="btnWipe" class="mini-danger">🗑 wipe data</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HIGH SCORES ======================= -->
+<section id="scores" class="overlay hidden">
+  <h2>🏆 HALL OF FAME</h2>
+  <div class="panel wide">
+    <div id="scoreTableWrap"></div>
+    <div id="scoreLifetime"></div>
+    <button id="btnScoresBack" class="btn ghost">← BACK</button>
+  </div>
+</section>
+
+<!-- ======================= HOW TO ======================= -->
+<section id="howto" class="overlay hidden">
+  <h2>❔ HOW TO PLAY</h2>
+  <div class="panel wide legend">
+    <p><b>MOVE</b> — Arrow keys / WASD · <b>FIRE</b> — SPACE (auto-fire in menu)</p>
+    <p><b>PAUSE</b> — P / ESC · touch: drag to move, fires automatically</p>
+    <hr/>
+    <div class="leg"><span>🚀 🛸 ✈️ 🦅</span><div>Choose from 6 pilots — different speed, fire-rate & damage.</div></div>
+    <div class="leg"><span>👾 👽 ☄️ 🐙 🛸</span><div>Grunt · diver · comet · octo-splitter · gunship.</div></div>
+    <div class="leg"><span>🐲 👹 🛸</span><div>Bosses arrive every 5th wave — dodge the bullet rings!</div></div>
+    <div class="leg"><span>⚡ 🔱 🛡️ ❤️ 💣 ⭐ 🎯</span><div>Rapid fire · triple shot · shield · hull repair · nova bomb · double score · piercing rounds.</div></div>
+    <p class="dim">Chain kills without pausing to raise your combo multiplier (max ×9).</p>
+    <button id="btnHowBack" class="btn ghost">← BACK</button>
+  </div>
+</section>
+
+<!-- ======================= PAUSE ======================= -->
+<section id="pauseMenu" class="overlay hidden">
+  <h2>⏸ PAUSED</h2>
+  <div class="panel">
+    <button id="btnResume" class="btn primary">▶ RESUME</button>
+    <button id="btnRestart" class="btn ghost">↻ RESTART</button>
+    <button id="btnQuit" class="btn danger">✖ QUIT TO MENU</button>
+  </div>
+</section>
+
+<!-- ======================= GAME OVER ======================= -->
+<section id="gameover" class="overlay hidden">
+  <h2 class="red-glow">💀 MISSION OVER</h2>
+  <div class="panel center">
+    <div id="goName" class="pilot-name">ACE</div>
+    <div class="big-score"><span id="goScore">0</span></div>
+    <div id="goRankLine" class="rank-line">RANK #—</div>
+    <div class="stats-grid">
+      <div>🌊 WAVE<b id="goWave">0</b></div>
+      <div>💥 KILLS<b id="goKills">0</b></div>
+      <div>🔥 MAX COMBO<b id="goCombo">0</b></div>
+      <div>⏱ TIME<b id="goTime">0:00</b></div>
+      <div>🎚 MODE<b id="goDiff">—</b></div>
+    </div>
+    <div class="btn-row">
+      <button id="btnRetry" class="btn primary">↻ RETRY</button>
+      <button id="btnMenu" class="btn ghost">🏠 MAIN MENU</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script src="db.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
+

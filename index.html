@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+  <meta name="theme-color" content="#05010f"/>
+  <meta name="description" content="Space War — a neon emoji arcade shooter with 100 unique boss levels."/>
+  <title>Space War — Emoji Arcade Shooter</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🚀%3C/text%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Ambient CSS layer behind the canvas -->
+  <div id="stars-css" aria-hidden="true"></div>
+
+  <!-- Game world -->
+  <canvas id="game"></canvas>
+  <div id="scanlines" aria-hidden="true"></div>
+
+  <!-- ======================= HUD ======================= -->
+  <header id="hud" class="hidden">
+    <div class="hud-row">
+      <div class="hud-left">
+        <span class="chip">SCORE <b id="hudScore">0</b></span>
+        <span class="chip">BEST&nbsp;<b id="hudBest">0</b></span>
+        <span class="chip">LEVEL <b id="hudWave">1</b><small>/100</small></span>
+      </div>
+
+      <div class="hud-mid">
+        <div id="bossWrap" class="hidden">
+          <span id="bossName">BOSS</span>
+          <div id="bossBar"><i id="bossFill"></i></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span class="chip combo" id="hudCombo" title="Combo multiplier">×<b id="comboN">1</b></span>
+        <span class="chip" id="hudLives" title="Lives">❤️❤️❤️</span>
+        <button class="icon-btn" id="btnSound" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+        <button class="icon-btn" id="btnPause" title="Pause (P)" aria-label="Pause">⏸</button>
+      </div>
+    </div>
+    <div id="hudPowers" aria-live="polite"></div>
+  </header>
+
+  <!-- Center banner (wave / boss notices) -->
+  <div id="banner" class="hidden" aria-live="assertive">
+    <b></b><span></span>
+  </div>
+
+  <div id="toast" class="hidden" role="status"></div>
+
+  <!-- ======================= MAIN MENU ======================= -->
+  <section id="menu" class="overlay">
+    <div class="panel menu-panel">
+      <h1 class="title" aria-label="SPACE WAR">
+        <span>S</span><span>P</span><span>A</span><span>C</span><span>E</span>
+        <span>W</span><span>A</span><span>R</span>
+      </h1>
+      <p class="subtitle">✦ EMOJI INTERSTELLAR ARCADE ✦</p>
+
+      <label class="lbl" for="pilotName">PILOT CALLSIGN</label>
+      <input id="pilotName" maxlength="12" placeholder="ACE" autocomplete="off" spellcheck="false"/>
+
+      <label class="lbl">CHOOSE YOUR CHARACTER</label>
+      <div id="charGrid" class="grid"></div>
+
+      <label class="lbl">COLOR THEME</label>
+      <div id="themeRow" class="row theme-row"></div>
+
+      <label class="lbl">DIFFICULTY</label>
+      <div id="diffRow" class="row diff-row"></div>
+
+      <div class="row toggles">
+        <button class="chip-toggle" id="optSound"  aria-pressed="true">🔊 SOUND</button>
+        <button class="chip-toggle" id="optAuto"   aria-pressed="true">🔥 AUTO-FIRE</button>
+        <button class="chip-toggle" id="optShake"  aria-pressed="true">📳 SHAKE</button>
+      </div>
+
+      <div class="stats-line">
+        <span>🎮 MISSIONS <b id="mStatGames">0</b></span>
+        <span>💥 KILLS <b id="mStatKills">0</b></span>
+        <span>🏆 BEST <b id="mStatBest">0</b></span>
+      </div>
+
+      <div id="preview">
+        <div id="prevChar" aria-hidden="true">🚀</div>
+        <div class="preview-copy">
+          <div id="prevName">ROCKETEER</div>
+          <div id="prevDesc" class="dim">Balanced all-rounder</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnStart"  class="btn primary big">▶ START MISSION</button>
+        <button id="btnScores" class="btn ghost">🏆 HIGH SCORES</button>
+        <button id="btnHow"   class="btn ghost">❔ HOW TO PLAY</button>
+      </div>
+
+      <div class="footer-line">
+        <span id="storageBadge" title="Data is stored locally in the">DATA: db.json · …</span>
+        <div class="mini-btns">
+          <button id="btnExport" class="mini">⬇ EXPORT</button>
+          <button id="btnImport" class="mini">⬆ IMPORT</button>
+          <button id="btnWipe"   class="mini danger">🗑 WIPE</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HIGH SCORES ======================= -->
+  <section id="scores" class="overlay hidden">
+    <div class="panel wide">
+      <h2>🏆 HALL OF FAME</h2>
+      <div id="scoreTableWrap"></div>
+      <div id="scoreLifetime" class="dim"></div>
+      <button id="btnScoresBack" class="btn ghost">← BACK</button>
+    </div>
+  </section>
+
+  <!-- ======================= HOW TO PLAY ======================= -->
+  <section id="howto" class="overlay hidden">
+    <div class="panel wide legend">
+      <h2>❔ HOW TO PLAY</h2>
+
+      <p><b>Move:</b> Arrow keys / WASD &nbsp;·&nbsp; <b>Fire:</b> Space or AUTO-FIRE &nbsp;·&nbsp; <b>Pause:</b> P / ESC &nbsp;·&nbsp; <b>Mute:</b> M</p>
+      <p class="dim">Touch devices: drag anywhere on the screen to steer. Auto-fire is optional.</p>
+
+      <hr/>
+
+      <div class="leg"><span>🚀 🛸 ✈️ 🦅 👨‍🚀 🤖</span>
+        <div>Six pilots — each has different speed, fire rate and damage.</div></div>
+
+      <div class="leg"><span>👾 👽 ☄️ 🐙 🛸</span>
+        <div>Grunts · Divers · Comets · Splitter Octopi · Gunships.</div></div>
+
+      <div class="leg"><span>🐲 👹 🦂 🕷️ 🐙 🦑 🧟 🤖 💀 …</span>
+        <div><b>100 levels,</b> and each level has exactly <b>one unique Boss</b> with its own name, colour, arena behaviour and bullet patterns.</div></div>
+
+      <div class="leg"><span>⚡ 🔱 🛡️ ❤️ 💣 ⭐ 🎯</span>
+        <div>RAPID FIRE · TRIPLE SHOT · SHIELD · REPAIR · NOVA BOMB (clears the screen) · DOUBLE SCORE · PIERCING ROUNDS.</div></div>
+
+      <p class="dim">Chain kills to raise your combo multiplier (up to ×9). Pausing too long lets the combo decay.</p>
+
+      <button id="btnHowBack" class="btn ghost">← BACK</button>
+    </div>
+  </section>
+
+  <!-- ======================= PAUSE ======================= -->
+  <section id="pauseMenu" class="overlay hidden">
+    <div class="panel center">
+      <h2>⏸ PAUSED</h2>
+      <button id="btnResume"  class="btn primary">▶ RESUME</button>
+      <button id="btnRestart" class="btn ghost">↻ RESTART MISSION</button>
+      <button id="btnQuit"    class="btn danger">✖ QUIT TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ======================= GAME OVER / VICTORY ======================= -->
+  <section id="gameover" class="overlay hidden">
+    <div class="panel center">
+      <h2 id="goTitle" class="red-glow">💀 MISSION OVER</h2>
+      <div id="goName" class="pilot-name">ACE</div>
+      <div class="big-score" id="goScore">0</div>
+      <div id="goRankLine" class="rank-line">RANK #—</div>
+
+      <div class="stats-grid">
+        <div>🌊 LEVEL<b id="goWave">0</b></div>
+        <div>💥 KILLS<b id="goKills">0</b></div>
+        <div>🔥 MAX COMBO<b id="goCombo">0</b></div>
+        <div>⏱ TIME<b id="goTime">0:00</b></div>
+        <div>🎚 MODE<b id="goDiff">CADET</b></div>
+        <div>🏅 WINS<b id="goWins">0</b></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnRetry" class="btn primary">↻ RETRY</button>
+        <button id="btnMenu"  class="btn ghost">🏠 MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
+
