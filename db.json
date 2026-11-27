@@ -1,85 +1,93 @@
 {
-  "app": "Space War",
-  "format": "space-war/db-json",
-  "version": 1,
-  "createdAt": "2026-11-27T17:59:31.866Z",
-  "updatedAt": "2026-11-27T18:08:58.292Z",
+  "meta": {
+    "gameName": "Space War",
+    "version": "1.0.0",
+    "storageFile": "db.json",
+    "createdAt": "2026-11-27T19:36:19.177Z",
+    "updatedAt": "2026-11-27T19:44:25.842Z"
+  },
+  "player": {
+    "pilotName": "Commander",
+    "credits": 1696,
+    "highScore": 22116,
+    "totalScore": 13950,
+    "totalKills": 152,
+    "totalBossesDefeated": 9,
+    "highestLevelUnlocked": 10,
+    "completedLevels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "selectedShip": "nova",
+    "unlockedShips": [
+      "nova",
+      "solar"
+    ]
+  },
+  "upgrades": {
+    "weapon": 1,
+    "fireRate": 1,
+    "hull": 1,
+    "shield": 1,
+    "magnet": 2,
+    "bombs": 2
+  },
+  "bossCodex": {
+    "defeatedIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
   "settings": {
-    "name": "ACE",
-    "char": 0,
-    "theme": 0,
-    "diff": 0,
     "sound": true,
     "autoFire": true,
-    "shake": true
+    "screenShake": true,
+    "particles": "high"
   },
-  "scores": [
+  "leaderboard": [
     {
-      "date": "2026-11-27T18:08:58.291Z",
-      "name": "ACE",
-      "score": 4464,
-      "level": 2,
-      "kills": 0,
-      "combo": 6,
-      "diff": 0,
-      "duration": 61
+      "pilot": "Commander",
+      "score": 22116,
+      "wave": 9,
+      "date": "2026-11-27"
     },
     {
-      "date": "2026-11-27T18:05:39.753Z",
-      "name": "ACE",
-      "score": 2504,
-      "level": 2,
-      "kills": 0,
-      "combo": 4,
-      "diff": 0,
-      "duration": 53
+      "pilot": "Commander",
+      "score": 18913,
+      "wave": 8,
+      "date": "2026-11-27"
     },
     {
-      "date": "2026-11-27T18:03:01.240Z",
-      "name": "ACE",
-      "score": 2484,
-      "level": 2,
-      "kills": 0,
-      "combo": 4,
-      "diff": 0,
-      "duration": 49
+      "pilot": "Commander",
+      "score": 14318,
+      "wave": 7,
+      "date": "2026-11-27"
     },
     {
-      "date": "2026-11-27T18:01:59.704Z",
-      "name": "ACE",
-      "score": 640,
-      "level": 1,
-      "kills": 0,
-      "combo": 3,
-      "diff": 0,
-      "duration": 47
+      "pilot": "Commander",
+      "score": 11665,
+      "wave": 6,
+      "date": "2026-11-27"
     },
     {
-      "date": "2026-11-27T18:00:55.242Z",
-      "name": "ACE",
-      "score": 440,
-      "level": 1,
-      "kills": 0,
-      "combo": 3,
-      "diff": 0,
-      "duration": 30
-    },
-    {
-      "date": "2026-11-27T18:06:53.481Z",
-      "name": "ACE",
-      "score": 440,
-      "level": 1,
-      "kills": 0,
-      "combo": 3,
-      "diff": 0,
-      "duration": 24
+      "pilot": "Commander",
+      "score": 9206,
+      "wave": 5,
+      "date": "2026-11-27"
     }
-  ],
-  "lifetime": {
-    "games": 6,
-    "kills": 0,
-    "best": 4464,
-    "wins": 0,
-    "lastLevel": 2
-  }
+  ]
 }
